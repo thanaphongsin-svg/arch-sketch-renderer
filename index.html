@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchSketch AI Renderer — Architectural Visualization Studio</title>
+  <title>ArchSketch AI Renderer — Nano Banana 3 Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -166,6 +166,16 @@
       { value: "Pavilion / Landmark Structure", label: "พาวิลเลียน / แลนด์มาร์ก (Pavilion)" }
     ];
 
+    // Nano Banana 3 Architectural Presentation & Diagram Views
+    const PRESENTATION_VIEWS = [
+      { value: "Standard 3D Exterior Perspective", label: "ภาพทัศนียภาพภายนอก 3D ปกติ (3D Perspective)" },
+      { value: "Isometric 3D Cutaway Diagram", label: "ภาพตัด 3 มิติมุมเฉียงโชว์ฟังก์ชันภายใน (Isometric Cutaway)" },
+      { value: "Exploded Axonometric Structural Diagram", label: "ภาพแยกชั้นส่วนประกอบอาคารลอยเรียงกัน (Exploded Axonometric)" },
+      { value: "2D Orthographic Architectural Elevation Render", label: "ภาพรูปด้านตรง 2 มิติพร้อมแสงเงาจริง (Architectural Elevation)" },
+      { value: "2D Orthographic Architectural Cross-Section Render", label: "ภาพรูปตัดขวางอาคารโชว์สเปซภายใน (Architectural Section)" },
+      { value: "3D Aerial Masterplan & Site Context", label: "ภาพผังบริเวณและบริบทรอบโครงการมุมสูง (3D Site Masterplan)" }
+    ];
+
     const TIMES_OF_DAY = [
       { value: "Morning Sunlight", label: "เช้า (Morning - แสงแดดอ่อนๆ สดใส)" },
       { value: "Bright Noon", label: "เที่ยงวัน (Noon - แสงสว่างจ้าชัดเจน)" },
@@ -186,6 +196,7 @@
       { value: "Eye-Level Perspective", label: "ระดับสายตาคนเดิน (Eye-Level Perspective)" },
       { value: "Low-Angle Hero Shot", label: "มุมเงย เน้นความยิ่งใหญ่ (Low-Angle Shot)" },
       { value: "Bird's-Eye Aerial View", label: "มุมสูง Bird's-Eye View (Aerial)" },
+      { value: "45-Degree Oblique Aerial Perspective", label: "มุมสูงเฉียง 45 องศา (45° Perspective)" },
       { value: "Wide-Angle Architectural Lens 16mm", label: "เลนส์มุมกว้างเก็บภาพรวม (Wide-Angle 16mm)" },
       { value: "Facade Close-Up Detail", label: "เจาะรายละเอียดเปลือกอาคาร (Close-Up Detail)" },
       { value: "Two-Point Architectural Perspective", label: "ทัศนียภาพ 2 จุดนำสายตา (2-Point Perspective)" }
@@ -207,7 +218,8 @@
       { value: "Coastal Beachfront & Ocean View", label: "ริมชายหาดและทะเล (Coastal / Beachfront)" },
       { value: "Suburban Quiet Neighborhood", label: "ย่านชานเมืองที่ร่มรื่น (Suburban)" },
       { value: "Riverside / Waterfront Promenade", label: "ริมแม่น้ำ / ริมน้ำ (Waterfront)" },
-      { value: "Mountain Slope & Highland", label: "เนินเขาและทิวทัศน์ภูเขา (Mountain)" }
+      { value: "Mountain Slope & Highland", label: "เนินเขาและทิวทัศน์ภูเขา (Mountain)" },
+      { value: "Pure Isolated Studio White Background", label: "พื้นหลังขาวสะอาดสไตล์สตูดิโอโมเดล (Studio White)" }
     ];
 
     const LIGHTING_SETUPS = [
@@ -233,16 +245,84 @@
       { value: "Minimalist Clean, Focus Purely on Architecture", label: "โล่งสะอาด เน้นตัวอาคารเพียวๆ (Minimal / Empty)" }
     ];
 
+    // All 14 Nano Banana 3 Aspect Ratios
+    const ASPECT_RATIOS_14 = [
+      { value: "16:9", label: "16:9", desc: "Widescreen" },
+      { value: "4:3", label: "4:3", desc: "Classic" },
+      { value: "1:1", label: "1:1", desc: "Square" },
+      { value: "9:16", label: "9:16", desc: "Vertical" },
+      { value: "3:2", label: "3:2", desc: "Photo/Print" },
+      { value: "2:3", label: "2:3", desc: "Portrait" },
+      { value: "4:5", label: "4:5", desc: "Social Post" },
+      { value: "5:4", label: "5:4", desc: "Large Format" },
+      { value: "3:4", label: "3:4", desc: "Portfolio" },
+      { value: "21:9", label: "21:9", desc: "Cinema Wide" },
+      { value: "9:21", label: "9:21", desc: "Tall Tower" },
+      { value: "4:1", label: "4:1", desc: "Facade Banner" },
+      { value: "8:1", label: "8:1", desc: "Streetscape" },
+      { value: "1:4", label: "1:4", desc: "Skyscraper" },
+      { value: "1:8", label: "1:8", desc: "Ultra Tall" }
+    ];
+
+    const RESOLUTIONS_NB3 = [
+      { value: "1K", label: "1K Standard", promptTag: "1K crisp resolution" },
+      { value: "2K", label: "2K High Detail", promptTag: "2K high-definition architectural clarity" },
+      { value: "4K", label: "4K Ultra HD", promptTag: "4K ultra-HD resolution, razor-sharp architectural textures" },
+      { value: "8K", label: "8K Masterpiece", promptTag: "8K masterpiece resolution, extreme photorealistic micro-details" }
+    ];
+
+    // Follow-up Edit Presets for Nano Banana 3 Multi-Turn Consistency
+    const FOLLOWUP_PRESETS = [
+      {
+        id: "keep_form_change_material",
+        label: "เปลี่ยนเฉพาะวัสดุ Facade (คงรูปทรง & มุมกล้องเดิม)",
+        build: (mat, hexStr) => `Keep the exact building geometry, camera angle, perspective, lighting, and surrounding context identical to the previous image. Only replace the exterior facade cladding material with ${mat}${hexStr}.`
+      },
+      {
+        id: "keep_form_change_time",
+        label: "เปลี่ยนเฉพาะช่วงเวลา & แสงไฟ (คงตัวอาคารเดิม)",
+        build: (mat, hexStr, time, light) => `Maintain the exact same architectural structure, materials, and camera viewpoint from the previous image, but transform the time of day to ${time} with ${light}.`
+      },
+      {
+        id: "add_greenery_entourage",
+        label: "เพิ่มต้นไม้ & คนเดินรอบอาคาร (คงสถาปัตยกรรมเดิม)",
+        build: () => `Keep the building design, materials, lighting, and camera perspective completely unchanged from the previous image. Add lush tropical landscaping, mature trees, and realistic human scale pedestrians in the foreground and plaza.`
+      },
+      {
+        id: "convert_to_scale_model",
+        label: "แปลงเป็นหุ่นจำลองสถาปัตยกรรม (Physical Scale Model)",
+        build: () => `Transform the exact building design and massing from the previous image into a physical architectural scale model crafted from basswood, matte white acrylic, and brushed metal, photographed on a clean studio table with soft directional lighting.`
+      },
+      {
+        id: "isolate_transparent_bg",
+        label: "แยกเฉพาะตัวอาคารพื้นหลังโปร่งใส (Cutout PNG)",
+        build: () => `Keep the exact architectural building from the previous image with identical details and lighting, and isolate it cleanly on a solid pure transparent / plain white cutout background by removing all surrounding trees, sky, and context.`
+      }
+    ];
+
     function App() {
       // Mode: 'parameter' (Text-to-Render) or 'sketch' (Sketch-to-Render)
       const [mode, setMode] = useState('parameter');
 
       // Engine & API Key State
-      const [renderEngineMode, setRenderEngineMode] = useState('prompt'); // 'prompt' (Copy for Gemini), 'free' (Pollinations), or 'gemini' (API)
+      const [renderEngineMode, setRenderEngineMode] = useState('prompt'); // 'prompt' (Nano Banana 3 Builder), 'free', or 'gemini'
       const [apiKey, setApiKey] = useState(() => localStorage.getItem('gemini_arch_api_key') || '');
       const [showApiModal, setShowApiModal] = useState(false);
       const [tempApiKey, setTempApiKey] = useState(apiKey);
+      
+      // Nano Banana 3 New Controls
       const [aspectRatio, setAspectRatio] = useState('16:9');
+      const [resolution, setResolution] = useState('4K');
+      const [presentationView, setPresentationView] = useState(PRESENTATION_VIEWS[0].value);
+      const [useHexColor, setUseHexColor] = useState(false);
+      const [primaryHexColor, setPrimaryHexColor] = useState('#E8E2D5');
+      const [accentHexColor, setAccentHexColor] = useState('#2B2B2B');
+
+      // Follow-up Edit State (For Nano Banana 3 Multi-turn)
+      const [activePromptTab, setActivePromptTab] = useState('initial'); // 'initial' or 'followup'
+      const [selectedFollowupId, setSelectedFollowupId] = useState(FOLLOWUP_PRESETS[0].id);
+      const [customEditInstruction, setCustomEditInstruction] = useState('');
+
       const [copiedPrompt, setCopiedPrompt] = useState(false);
 
       // Sketch Upload State
@@ -253,12 +333,12 @@
       // Parameters State
       const [buildingType, setBuildingType] = useState(BUILDING_TYPES[0].value);
       const [numFloors, setNumFloors] = useState(2);
-      const [styleCategory, setStyleCategory] = useState('architect'); // 'architect' or 'general'
+      const [styleCategory, setStyleCategory] = useState('architect');
       const [selectedArchitectId, setSelectedArchitectId] = useState(10); // Default: Tadao Ando
       const [architectSearch, setArchitectSearch] = useState('');
       const [generalStyle, setGeneralStyle] = useState(GENERAL_STYLES[0].value);
       
-      const [timeOfDay, setTimeOfDay] = useState(TIMES_OF_DAY[2].value); // Golden Hour
+      const [timeOfDay, setTimeOfDay] = useState(TIMES_OF_DAY[2].value);
       const [weather, setWeather] = useState(WEATHERS[0].value);
       const [cameraAngle, setCameraAngle] = useState(CAMERA_ANGLES[0].value);
       const [material, setMaterial] = useState(MATERIALS[0].value);
@@ -272,7 +352,6 @@
       const [isRendering, setIsRendering] = useState(false);
       const [renderedImage, setRenderedImage] = useState(null);
       const [errorMsg, setErrorMsg] = useState('');
-      const [generatedPrompt, setGeneratedPrompt] = useState('');
       const [sliderPos, setSliderPos] = useState(50);
       const [showPromptBox, setShowPromptBox] = useState(false);
 
@@ -281,7 +360,7 @@
       // Selected Architect Object
       const currentArchitect = ARCHITECTS_100.find(a => a.id === Number(selectedArchitectId)) || ARCHITECTS_100[0];
 
-      // Filtered Architects for Search (Matches Name, Design Style, or Description)
+      // Filtered Architects for Search
       const filteredArchitects = ARCHITECTS_100.filter(a => 
         a.name.toLowerCase().includes(architectSearch.toLowerCase()) ||
         a.style.toLowerCase().includes(architectSearch.toLowerCase()) ||
@@ -326,21 +405,30 @@
         processFile(file);
       };
 
-      // Construct Prompt
+      // Construct Initial Prompt (Optimized for Nano Banana 3)
       const buildArchitecturalPrompt = () => {
         const designApproach = styleCategory === 'architect'
-          ? `designed in the signature architectural style (${currentArchitect.style}) and design philosophy of architect ${currentArchitect.name} (${currentArchitect.desc})`
+          ? `designed in the signature architectural style (${currentArchitect.style}) and spatial philosophy of architect ${currentArchitect.name} (${currentArchitect.desc})`
           : `designed in ${generalStyle} architectural style`;
 
+        const colorSpec = useHexColor
+          ? ` Strict color palette specification: primary facade tone ${primaryHexColor} paired with structural trim/accent tone ${accentHexColor}.`
+          : '';
+
+        const resObj = RESOLUTIONS_NB3.find(r => r.value === resolution) || RESOLUTIONS_NB3[2];
+        const viewSpec = presentationView !== PRESENTATION_VIEWS[0].value
+          ? `Presentation format: ${presentationView} with accurate spatial depth, clean architectural linework, and structural clarity.`
+          : '';
+
         const baseSpec = `Architectural visualization of a ${numFloors}-story ${buildingType}, ${designApproach}.`;
-        const detailsSpec = `Primary facade material: ${material}. Environment and surroundings: ${environment}. Camera perspective: ${cameraAngle}. Time of day: ${timeOfDay}. Weather atmosphere: ${weather}. Lighting setup: ${lighting}. Entourage and landscaping: ${entourage}. Render output style: ${renderStyle}, aspect ratio ${aspectRatio}, 8k resolution, ultra-detailed architectural photography, realistic textures, accurate proportions.`;
+        const detailsSpec = `${viewSpec} Primary facade material: ${material}.${colorSpec} Environment and surroundings: ${environment}. Camera perspective: ${cameraAngle}. Time of day: ${timeOfDay}. Weather atmosphere: ${weather}. Lighting setup: ${lighting}. Entourage and landscaping: ${entourage}. Render output style: ${renderStyle}, ${resObj.promptTag}, aspect ratio ${aspectRatio}, realistic physically-based textures, accurate architectural proportions.`;
 
         if (mode === 'sketch') {
           let adherenceText = '';
           if (sketchAdherence >= 80) {
-            adherenceText = 'Strictly preserve the exact building geometry, massing, perspective lines, window placements, and structural proportions from the attached architectural sketch.';
+            adherenceText = 'Strictly preserve the exact 3D building geometry, massing, perspective lines, window placements, and structural proportions from the attached architectural sketch.';
           } else if (sketchAdherence >= 50) {
-            adherenceText = 'Follow the overall building massing and composition of the attached sketch while refining architectural details and proportions.';
+            adherenceText = 'Follow the overall building massing and spatial composition of the attached sketch while refining architectural details and proportions.';
           } else {
             adherenceText = 'Use the attached sketch as a loose compositional inspiration while creatively reinterpreting the architectural form.';
           }
@@ -350,8 +438,17 @@
         }
       };
 
-      // Real-time Prompt
-      const livePrompt = buildArchitecturalPrompt();
+      // Construct Follow-up Edit Prompt (For Nano Banana 3 Multi-Turn Editing)
+      const buildFollowupPrompt = () => {
+        if (customEditInstruction.trim()) {
+          return `Keep the exact building geometry, camera perspective, and overall composition from the previous image unchanged. Apply only this targeted edit: ${customEditInstruction.trim()}`;
+        }
+        const preset = FOLLOWUP_PRESETS.find(p => p.id === selectedFollowupId) || FOLLOWUP_PRESETS[0];
+        const hexStr = useHexColor ? ` in exact color tone ${primaryHexColor} with ${accentHexColor} accents` : '';
+        return preset.build(material, hexStr, timeOfDay, lighting);
+      };
+
+      const livePrompt = activePromptTab === 'initial' ? buildArchitecturalPrompt() : buildFollowupPrompt();
 
       const handleCopyLivePrompt = () => {
         navigator.clipboard.writeText(livePrompt);
@@ -359,7 +456,7 @@
         setTimeout(() => setCopiedPrompt(false), 2500);
       };
 
-      // Execute Render (Free Mode via Pollinations.ai OR Paid Gemini API)
+      // Execute Render (Free Mode OR Gemini API)
       const handleGenerateRender = async () => {
         if (renderEngineMode === 'prompt') {
           handleCopyLivePrompt();
@@ -376,16 +473,29 @@
 
         setIsRendering(true);
         setErrorMsg('');
-        const promptText = livePrompt;
-        setGeneratedPrompt(promptText);
+        const promptText = buildArchitecturalPrompt();
 
         try {
           if (renderEngineMode === 'free') {
-            let width = 1280;
-            let height = 720;
-            if (aspectRatio === '4:3') { width = 1024; height = 768; }
-            else if (aspectRatio === '1:1') { width = 1024; height = 1024; }
-            else if (aspectRatio === '9:16') { width = 720; height = 1280; }
+            // Map aspect ratios to pixel dimensions
+            const ratioMap = {
+              "16:9": [1280, 720],
+              "4:3": [1024, 768],
+              "1:1": [1024, 1024],
+              "9:16": [720, 1280],
+              "3:2": [1200, 800],
+              "2:3": [800, 1200],
+              "4:5": [896, 1120],
+              "5:4": [1120, 896],
+              "3:4": [864, 1152],
+              "21:9": [1344, 576],
+              "9:21": [576, 1344],
+              "4:1": [1408, 352],
+              "8:1": [1536, 192],
+              "1:4": [352, 1408],
+              "1:8": [192, 1536]
+            };
+            const [width, height] = ratioMap[aspectRatio] || [1280, 720];
 
             const seed = Math.floor(Math.random() * 1000000);
             const encodedPrompt = encodeURIComponent(promptText);
@@ -459,7 +569,7 @@
         const link = document.createElement('a');
         link.href = renderedImage;
         const archSlug = styleCategory === 'architect' ? currentArchitect.name.replace(/\s+/g, '_') : generalStyle.replace(/\s+/g, '_');
-        link.download = `ArchRender_${numFloors}F_${archSlug}_${Date.now()}.png`;
+        link.download = `ArchRender_${numFloors}F_${archSlug}_${aspectRatio.replace(':', 'x')}_${Date.now()}.png`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -479,11 +589,11 @@
                 <div>
                   <h1 className="font-bold text-base sm:text-lg tracking-tight text-white flex items-center gap-2">
                     ArchRender AI Studio
-                    <span className="hidden md:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                      100 Architects Edition
+                    <span className="hidden md:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                      Nano Banana 3 Ready • 100 Architects
                     </span>
                   </h1>
-                  <p className="text-xs text-slate-400 hidden sm:block">ระบบสร้างภาพเรนเดอร์และสร้าง Prompt สถาปัตยกรรม</p>
+                  <p className="text-xs text-slate-400 hidden sm:block">รองรับ 15 อัตราส่วน, 1K-8K, Axonometric/Section, Hex Color & Follow-up Edit</p>
                 </div>
               </div>
 
@@ -498,7 +608,7 @@
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    สร้าง Prompt (ใช้กับ Gemini)
+                    สร้าง Prompt (Gemini / NB3)
                   </button>
                   <button
                     onClick={() => setRenderEngineMode('free')}
@@ -534,9 +644,6 @@
                         : 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:bg-rose-500/20'
                     }`}
                   >
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                    </svg>
                     {apiKey ? 'API Key พร้อม' : 'ใส่ API Key'}
                   </button>
                 )}
@@ -565,9 +672,6 @@
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                    </svg>
                     พารามิเตอร์ล้วน
                   </button>
                   <button
@@ -579,9 +683,6 @@
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
                     มีภาพสเก็ตช์ (แนบภาพ)
                   </button>
                 </div>
@@ -592,7 +693,7 @@
                 <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
                   {renderEngineMode === 'prompt' && (
                     <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-[11px] text-sky-300 leading-relaxed">
-                      <strong>คำแนะนำโหมดสร้าง Prompt:</strong> คุณสามารถอัปโหลดภาพสเก็ตช์ไว้ดูตัวอย่างตรงนี้ได้ และอย่าลืม <strong>แนบไฟล์ภาพสเก็ตช์นี้ในหน้าแชท Gemini</strong> พร้อมกับวาง Prompt ที่คัดลอกไปครับ
+                      <strong>คำแนะนำ:</strong> อัปโหลดภาพสเก็ตช์ไว้ดูตัวอย่างตรงนี้ได้ และอย่าลืม <strong>แนบไฟล์ภาพสเก็ตช์นี้ในแชท Gemini (Nano Banana 3)</strong> พร้อมวาง Prompt ที่คัดลอกไปครับ
                     </div>
                   )}
                   <div className="flex items-center justify-between">
@@ -614,9 +715,6 @@
                       onClick={() => fileInputRef.current?.click()}
                       className="border-2 border-dashed border-slate-700 hover:border-amber-500/60 rounded-xl p-5 text-center cursor-pointer transition-colors bg-slate-900/40"
                     >
-                      <svg className="w-7 h-7 mx-auto text-slate-500 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
                       <p className="text-xs font-medium text-slate-300">คลิกเพื่อเลือกไฟล์ หรือลากภาพสเก็ตช์มาวาง</p>
                       <input
                         ref={fileInputRef}
@@ -735,7 +833,6 @@
 
                   {styleCategory === 'architect' ? (
                     <div className="space-y-2">
-                      {/* Quick Search Box for 100 Architects */}
                       <input
                         type="text"
                         placeholder="ค้นหาชื่อสถาปนิก หรือ สไตล์ (เช่น Brutalism, Concrete, Bawa)..."
@@ -754,7 +851,6 @@
                           </option>
                         ))}
                       </select>
-                      {/* Architect Description Card */}
                       <div className="p-2.5 rounded-lg bg-amber-500/5 border border-amber-500/20 text-xs text-slate-300 leading-relaxed space-y-1">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="font-bold text-amber-400">{currentArchitect.name}</span>
@@ -778,26 +874,97 @@
                   )}
                 </div>
 
-                {/* Param 4: Primary Material */}
+                {/* Param 4: Presentation View / Architectural Diagram (Nano Banana 3) */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    4. วัสดุหลักของอาคาร (Primary Material)
+                  <label className="block text-xs font-semibold text-amber-400 mb-1.5 flex items-center justify-between">
+                    <span>4. รูปแบบมุมมองทางสถาปัตย์ (Presentation View)</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">NB3 Spatial</span>
                   </label>
                   <select
-                    value={material}
-                    onChange={(e) => setMaterial(e.target.value)}
+                    value={presentationView}
+                    onChange={(e) => setPresentationView(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
                   >
-                    {MATERIALS.map((item) => (
+                    {PRESENTATION_VIEWS.map((item) => (
                       <option key={item.value} value={item.value}>{item.label}</option>
                     ))}
                   </select>
                 </div>
 
-                {/* Param 5: Environment / Context */}
+                {/* Param 5: Primary Material & Hex Color Control (Nano Banana 3) */}
+                <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      5. วัสดุหลักของอาคาร (Primary Material)
+                    </label>
+                    <select
+                      value={material}
+                      onChange={(e) => setMaterial(e.target.value)}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {MATERIALS.map((item) => (
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Hex Color Picker Toggle */}
+                  <div className="pt-1 border-t border-slate-800/80">
+                    <label className="flex items-center justify-between cursor-pointer">
+                      <span className="text-xs font-medium text-slate-300">ระบุรหัสสีวัสดุเฉพาะเจาะจง (Hex Color)</span>
+                      <input
+                        type="checkbox"
+                        checked={useHexColor}
+                        onChange={(e) => setUseHexColor(e.target.checked)}
+                        className="accent-amber-500 w-4 h-4 rounded cursor-pointer"
+                      />
+                    </label>
+
+                    {useHexColor && (
+                      <div className="grid grid-cols-2 gap-2.5 mt-2.5">
+                        <div className="bg-slate-900 p-2 rounded-lg border border-slate-700">
+                          <span className="block text-[10px] text-slate-400 mb-1">สีผนังหลัก (Primary)</span>
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="color"
+                              value={primaryHexColor}
+                              onChange={(e) => setPrimaryHexColor(e.target.value.toUpperCase())}
+                              className="w-6 h-6 rounded cursor-pointer bg-transparent border-0"
+                            />
+                            <input
+                              type="text"
+                              value={primaryHexColor}
+                              onChange={(e) => setPrimaryHexColor(e.target.value.toUpperCase())}
+                              className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-xs font-mono text-white"
+                            />
+                          </div>
+                        </div>
+                        <div className="bg-slate-900 p-2 rounded-lg border border-slate-700">
+                          <span className="block text-[10px] text-slate-400 mb-1">สีกรอบ/เส้นสาย (Accent)</span>
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="color"
+                              value={accentHexColor}
+                              onChange={(e) => setAccentHexColor(e.target.value.toUpperCase())}
+                              className="w-6 h-6 rounded cursor-pointer bg-transparent border-0"
+                            />
+                            <input
+                              type="text"
+                              value={accentHexColor}
+                              onChange={(e) => setAccentHexColor(e.target.value.toUpperCase())}
+                              className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-xs font-mono text-white"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Param 6: Environment / Context */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    5. สภาพแวดล้อมและบริบท (Environment & Context)
+                    6. สภาพแวดล้อมและบริบท (Environment & Context)
                   </label>
                   <select
                     value={environment}
@@ -810,75 +977,75 @@
                   </select>
                 </div>
 
-                {/* Param 6: Time of Day */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    6. ช่วงเวลาของวัน (Time of Day)
-                  </label>
-                  <select
-                    value={timeOfDay}
-                    onChange={(e) => setTimeOfDay(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
-                    {TIMES_OF_DAY.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Param 7: Weather / Atmosphere */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    7. สภาพอากาศ (Weather & Atmosphere)
-                  </label>
-                  <select
-                    value={weather}
-                    onChange={(e) => setWeather(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
-                    {WEATHERS.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Param 8: Camera Angle & Lens */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    8. มุมมองกล้องและระยะเลนส์ (Camera Angle & Lens)
-                  </label>
-                  <select
-                    value={cameraAngle}
-                    onChange={(e) => setCameraAngle(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
-                    {CAMERA_ANGLES.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Param 9: Lighting Setup */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    9. การจัดแสง (Lighting Setup)
-                  </label>
-                  <select
-                    value={lighting}
-                    onChange={(e) => setLighting(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
-                    {LIGHTING_SETUPS.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Param 10 & 11: Render Engine & Entourage */}
+                {/* Param 7 & 8: Time of Day & Weather */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      10. สไตล์ภาพเรนเดอร์
+                      7. ช่วงเวลาของวัน
+                    </label>
+                    <select
+                      value={timeOfDay}
+                      onChange={(e) => setTimeOfDay(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {TIMES_OF_DAY.map((item) => (
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      8. สภาพอากาศ
+                    </label>
+                    <select
+                      value={weather}
+                      onChange={(e) => setWeather(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {WEATHERS.map((item) => (
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Param 9 & 10: Camera Angle & Lighting */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      9. มุมมองกล้องและเลนส์
+                    </label>
+                    <select
+                      value={cameraAngle}
+                      onChange={(e) => setCameraAngle(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {CAMERA_ANGLES.map((item) => (
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      10. การจัดแสง
+                    </label>
+                    <select
+                      value={lighting}
+                      onChange={(e) => setLighting(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                    >
+                      {LIGHTING_SETUPS.map((item) => (
+                        <option key={item.value} value={item.value}>{item.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Param 11 & 12: Render Engine & Entourage */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      11. สไตล์ภาพเรนเดอร์
                     </label>
                     <select
                       value={renderStyle}
@@ -892,7 +1059,7 @@
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      11. องค์ประกอบเสริม
+                      12. องค์ประกอบเสริม
                     </label>
                     <select
                       value={entourage}
@@ -906,29 +1073,55 @@
                   </div>
                 </div>
 
-              </div>
-
-              {/* Aspect Ratio Selector */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  12. สัดส่วนภาพ (Aspect Ratio)
-                </label>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {['16:9', '4:3', '1:1', '9:16'].map((ratio) => (
-                    <button
-                      key={ratio}
-                      type="button"
-                      onClick={() => setAspectRatio(ratio)}
-                      className={`py-1.5 rounded-lg text-xs font-medium border transition-all ${
-                        aspectRatio === ratio
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      {ratio}
-                    </button>
-                  ))}
+                {/* Param 13: Resolution 1K - 8K (Nano Banana 3) */}
+                <div>
+                  <label className="block text-xs font-semibold text-amber-400 mb-1.5 flex items-center justify-between">
+                    <span>13. ความละเอียดภาพ (Resolution)</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">NB3 Upscale</span>
+                  </label>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {RESOLUTIONS_NB3.map((res) => (
+                      <button
+                        key={res.value}
+                        type="button"
+                        onClick={() => setResolution(res.value)}
+                        className={`py-2 px-1 rounded-lg text-xs font-medium border transition-all ${
+                          resolution === res.value
+                            ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {res.value}
+                      </button>
+                    ))}
+                  </div>
                 </div>
+
+                {/* Param 14: All 15 Aspect Ratios (Nano Banana 3) */}
+                <div>
+                  <label className="block text-xs font-semibold text-amber-400 mb-1.5 flex items-center justify-between">
+                    <span>14. สัดส่วนภาพ (Aspect Ratio - ครบทุกสัดส่วน)</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">NB3 Extended</span>
+                  </label>
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 max-h-36 overflow-y-auto pr-1">
+                    {ASPECT_RATIOS_14.map((ratio) => (
+                      <button
+                        key={ratio.value}
+                        type="button"
+                        onClick={() => setAspectRatio(ratio.value)}
+                        className={`py-1.5 px-1 rounded-lg text-center border transition-all flex flex-col items-center justify-center ${
+                          aspectRatio === ratio.value
+                            ? 'bg-amber-500/20 border-amber-500 text-amber-400 font-bold'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        <span className="text-xs leading-tight">{ratio.label}</span>
+                        <span className="text-[9px] opacity-75">{ratio.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
               </div>
 
               {/* Action Button */}
@@ -938,9 +1131,6 @@
                     onClick={handleCopyLivePrompt}
                     className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2"
                   >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                    </svg>
                     {copiedPrompt ? 'คัดลอก Prompt เรียบร้อยแล้ว!' : 'คัดลอก Prompt เพื่อนำไปวางใน Gemini'}
                   </button>
                 ) : (
@@ -949,41 +1139,21 @@
                     disabled={isRendering}
                     className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2"
                   >
-                    {isRendering ? (
-                      <>
-                        <svg className="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                        กำลังประมวลผลเรนเดอร์สถาปัตยกรรม...
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        สร้างภาพเรนเดอร์ (Generate Render)
-                      </>
-                    )}
+                    {isRendering ? 'กำลังประมวลผลเรนเดอร์สถาปัตยกรรม...' : 'สร้างภาพเรนเดอร์ (Generate Render)'}
                   </button>
                 )}
               </div>
 
             </div>
 
-            {/* RIGHT PANEL: Viewport & Result (7 cols) */}
+            {/* RIGHT PANEL: Viewport & Prompt Builder (7 cols) */}
             <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
               
               {/* Error Alert */}
               {errorMsg && (
-                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-start gap-3">
-                  <svg className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <div>
-                    <p className="font-semibold">แจ้งเตือน</p>
-                    <p className="text-xs mt-0.5">{errorMsg}</p>
-                  </div>
+                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+                  <p className="font-semibold">แจ้งเตือน</p>
+                  <p className="text-xs mt-0.5">{errorMsg}</p>
                 </div>
               )}
 
@@ -991,21 +1161,20 @@
               {renderEngineMode === 'prompt' ? (
                 <div className="flex-1 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-6">
                   <div className="space-y-5">
+                    
+                    {/* Top Header & Quick Actions */}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
                       <div>
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-1.5">
-                          Prompt Builder Mode • ฟรี 100% ใช้โควต้าบัญชี Gemini ของคุณ
+                          Nano Banana 3 Prompt Engine • ฟรี 100% ใช้โควต้าบัญชี Gemini ของคุณ
                         </span>
-                        <h2 className="text-lg font-bold text-white">คำสั่ง Prompt พร้อมใช้งาน (อัปเดตอัตโนมัติตามพารามิเตอร์)</h2>
+                        <h2 className="text-lg font-bold text-white">คำสั่ง Prompt พร้อมใช้งาน (อัปเดตอัตโนมัติ)</h2>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={handleCopyLivePrompt}
                           className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition-all"
                         >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                          </svg>
                           {copiedPrompt ? 'คัดลอกแล้ว!' : 'คัดลอก Prompt'}
                         </button>
                         <a
@@ -1019,58 +1188,121 @@
                       </div>
                     </div>
 
+                    {/* Prompt Type Switcher: Initial Render vs Follow-up Targeted Edit */}
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-xl border border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() => setActivePromptTab('initial')}
+                        className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+                          activePromptTab === 'initial'
+                            ? 'bg-sky-500 text-slate-950 shadow'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        1. คำสั่งสร้างภาพเริ่มต้น (Initial Render)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActivePromptTab('followup')}
+                        className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+                          activePromptTab === 'followup'
+                            ? 'bg-amber-500 text-slate-950 shadow'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        2. คำสั่งแก้ไขเฉพาะจุดรอบถัดไป (Follow-up Edit)
+                      </button>
+                    </div>
+
+                    {/* Follow-up Edit Controls when activePromptTab === 'followup' */}
+                    {activePromptTab === 'followup' && (
+                      <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/25 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-amber-400">
+                            เลือกชุดคำสั่งแก้ไขเฉพาะจุด (Nano Banana 3 Multi-Turn Consistency):
+                          </span>
+                        </div>
+                        <select
+                          value={selectedFollowupId}
+                          onChange={(e) => {
+                            setSelectedFollowupId(e.target.value);
+                            setCustomEditInstruction('');
+                          }}
+                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                        >
+                          {FOLLOWUP_PRESETS.map((preset) => (
+                            <option key={preset.id} value={preset.id}>{preset.label}</option>
+                          ))}
+                        </select>
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">
+                            หรือพิมพ์คำสั่งแก้ไขเฉพาะจุดด้วยตัวเอง (ถ้าพิมพ์ช่องนี้ ระบบจะใช้ข้อความนี้แทนตัวเลือกด้านบน):
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="เช่น เปลี่ยนหลังคาเป็นหลังคาจั่วกระเบื้องดินเผา หรือ เพิ่มสระว่ายน้ำหน้าบ้าน..."
+                            value={customEditInstruction}
+                            onChange={(e) => setCustomEditInstruction(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                          />
+                        </div>
+                      </div>
+                    )}
+
                     {/* Live Prompt Box */}
                     <div className="space-y-2">
                       <label className="block text-xs font-semibold text-slate-400">
-                        ข้อความ Prompt ภาษาอังกฤษ (คัดลอกไปวางในแชท Gemini ได้ทันที):
+                        {activePromptTab === 'initial'
+                          ? 'ข้อความ Prompt สำหรับสร้างภาพ (คัดลอกไปวางในแชท Gemini ได้ทันที):'
+                          : 'ข้อความ Prompt สำหรับสั่งแก้ไขต่อจากภาพเดิมในแชท Gemini:'}
                       </label>
                       <textarea
                         readOnly
                         value={livePrompt}
-                        rows={7}
+                        rows={6}
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl p-4 text-sm text-sky-100 font-mono leading-relaxed focus:outline-none focus:border-sky-500"
                       />
                     </div>
 
                     {/* Summary Badges */}
                     <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400">สรุปสเปกที่เลือกไว้:</h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400">สรุปสเปก Nano Banana 3 ที่ตั้งค่าไว้:</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
                         <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
                           <span className="text-slate-400">อาคาร & ความสูง:</span>{' '}
-                          <strong className="text-white">{numFloors} ชั้น • {buildingType.split('(')[0]}</strong>
+                          <strong className="text-white block mt-0.5">{numFloors} ชั้น • {buildingType.split('(')[0]}</strong>
                         </div>
                         <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
                           <span className="text-slate-400">แนวทางออกแบบ:</span>{' '}
-                          <strong className="text-amber-400">
+                          <strong className="text-amber-400 block mt-0.5">
                             {styleCategory === 'architect' ? `${currentArchitect.name} (${currentArchitect.style})` : generalStyle}
                           </strong>
                         </div>
                         <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
-                          <span className="text-slate-400">วัสดุ & บริบท:</span>{' '}
-                          <strong className="text-white">{material}</strong>
+                          <span className="text-slate-400">มุมมอง & สัดส่วน:</span>{' '}
+                          <strong className="text-sky-400 block mt-0.5">{presentationView.split('(')[0]} • {aspectRatio} ({resolution})</strong>
                         </div>
                         <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
-                          <span className="text-slate-400">แสง & มุมกล้อง:</span>{' '}
-                          <strong className="text-white">{timeOfDay} • {cameraAngle}</strong>
+                          <span className="text-slate-400">วัสดุ & สี Hex:</span>{' '}
+                          <strong className="text-white block mt-0.5">
+                            {material.split('(')[0]} {useHexColor ? `[${primaryHexColor} / ${accentHexColor}]` : ''}
+                          </strong>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
+                          <span className="text-slate-400">ช่วงเวลา & อากาศ:</span>{' '}
+                          <strong className="text-white block mt-0.5">{timeOfDay} • {weather}</strong>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80">
+                          <span className="text-slate-400">กล้อง & การจัดแสง:</span>{' '}
+                          <strong className="text-white block mt-0.5">{cameraAngle} • {lighting.split('(')[0]}</strong>
                         </div>
                       </div>
                     </div>
 
-                    {/* Step-by-step Guide */}
-                    <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 text-xs text-slate-300 space-y-1.5">
-                      <p className="font-bold text-amber-400">วิธีใช้งานร่วมกับแชท Gemini:</p>
-                      <ol className="list-decimal list-inside space-y-1 text-slate-300">
-                        <li>ปรับพารามิเตอร์ทั้งหมดทางฝั่งซ้ายมือให้ครบตามต้องการ</li>
-                        <li>กดปุ่ม <strong>"คัดลอก Prompt"</strong> ด้านบน</li>
-                        <li>กดปุ่ม <strong>"เปิดแชท Gemini ↗"</strong> (หากมีภาพสเก็ตช์ ให้กดเครื่องหมาย + เพื่ออัปโหลดภาพสเก็ตช์ลงในช่องแชท Gemini ด้วย)</li>
-                        <li>วาง Prompt ที่คัดลอกมาแล้วกดส่ง ระบบจะเรนเดอร์ภาพให้ทันทีโดยใช้โควต้าของบัญชีคุณ</li>
-                      </ol>
-                    </div>
                   </div>
 
                   <div className="pt-3 border-t border-slate-800/80 flex flex-wrap justify-between items-center text-[11px] text-slate-500 gap-2">
-                    <span>ArchRender AI Studio • 100 Architects Style Edition</span>
+                    <span>ArchRender AI Studio • Nano Banana 3 Edition</span>
                     <span>สามารถสลับไปใช้โหมด "เรนเดอร์ฟรี" หรือ "Gemini API" ได้ที่แถบด้านบน</span>
                   </div>
                 </div>
@@ -1086,7 +1318,7 @@
                         สเปกปัจจุบัน: <strong className="text-slate-200">{numFloors} ชั้น</strong> •{' '}
                         <strong className="text-amber-400">
                           {styleCategory === 'architect' ? `${currentArchitect.name} (${currentArchitect.style})` : generalStyle}
-                        </strong>
+                        </strong> • <strong className="text-sky-400">{aspectRatio} ({resolution})</strong>
                       </span>
                     </div>
 
@@ -1102,9 +1334,6 @@
                           onClick={handleDownload}
                           className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow transition-colors"
                         >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                          </svg>
                           ดาวน์โหลดภาพเรนเดอร์
                         </button>
                       )}
@@ -1120,7 +1349,7 @@
                           {copiedPrompt ? 'คัดลอกแล้ว!' : 'คัดลอก Prompt'}
                         </button>
                       </div>
-                      {livePrompt}
+                      {buildArchitecturalPrompt()}
                     </div>
                   )}
 
@@ -1194,11 +1423,6 @@
                       )
                     ) : (
                       <div className="text-center max-w-md mx-auto py-12 px-4 space-y-4">
-                        <div className="w-16 h-16 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center mx-auto text-amber-400">
-                          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                          </svg>
-                        </div>
                         <h3 className="text-base font-semibold text-slate-200">
                           {mode === 'parameter' 
                             ? 'พร้อมสร้างภาพสถาปัตยกรรมจากพารามิเตอร์' 
@@ -1213,7 +1437,7 @@
 
                   {/* Bottom Footer Info */}
                   <div className="pt-3 border-t border-slate-800/80 flex flex-wrap justify-between items-center text-[11px] text-slate-500 gap-2">
-                    <span>ArchRender AI Studio • Single-File HTML Build</span>
+                    <span>ArchRender AI Studio • Nano Banana 3 Ready</span>
                     <span>รองรับการอัปโหลดขึ้น GitHub Pages</span>
                   </div>
                 </div>
